@@ -16,6 +16,53 @@ body {
     color: rgba(255, 255, 255, 0.9);
 }
 
+/* Category Selection */
+#categorySelection {
+    border-radius: 15px;
+    border: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.category-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: #667eea;
+}
+
+.category-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.category-card h5 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
 /* Quiz Card */
 #quizContainer {
     border-radius: 15px;
@@ -156,6 +203,19 @@ body {
         font-size: 2rem;
     }
 
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .category-card {
+        padding: 25px 15px;
+    }
+
+    .category-icon {
+        font-size: 2.5rem;
+    }
+
     .option-btn {
         padding: 12px 15px;
         font-size: 0.95rem;
@@ -163,5 +223,11 @@ body {
 
     #nextBtn {
         width: 100%;
+    }
+
+    #backToCategoriesBtn,
+    #restartBtn {
+        width: 100%;
+        margin: 5px 0 !important;
     }
 }

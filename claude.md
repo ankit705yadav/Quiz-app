@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A lightweight, standalone interactive quiz application built with vanilla JavaScript, HTML5, and CSS3. This is a zero-dependency, single-page application designed for educational assessments and learning tools.
+A lightweight, standalone multi-category quiz application built with vanilla JavaScript, HTML5, and CSS3. This is a zero-dependency, single-page application designed for educational assessments and learning tools. The app features multiple quiz categories including Web Technology, General Knowledge, Basic Maths, and History.
 
 ## Tech Stack
 
@@ -22,78 +22,111 @@ quiz-app/
 
 ## File Breakdown
 
-### index.html (113 lines)
+### index.html (~140 lines)
 - Bootstrap-based responsive layout
+- Category selection screen with 4 quiz categories
 - Quiz container with card design
 - Progress bar and question counter
 - Dynamic question and option display areas
 - Results modal for score presentation
-- Navigation buttons (Next/Submit, Restart)
+- Navigation buttons (Next/Submit, Restart, Back to Categories)
 
-### script.js (278 lines)
+### script.js (~540 lines)
+- Multi-category quiz data structure
+- Category selection logic
 - Quiz state management
 - Question rendering logic
 - Answer selection and validation
 - Score calculation
 - Results display with detailed breakdown
 - Quiz restart functionality
-- **Quiz Data**: Currently contains 5 hardcoded questions
+- Navigation between categories and quiz
+- **Quiz Data**: Contains 4 categories with 8 questions each (32 total questions)
 
-### styles.css (168 lines)
+### styles.css (~230 lines)
 - Gradient background styling
+- Category selection card styling with grid layout
 - Button states and hover effects
 - Responsive design with media queries
 - Smooth transitions and animations
 - Custom card and modal styling
+- Mobile-optimized category grid
 
 ## Application Architecture
+
+### Quiz Categories
+
+The app now supports multiple quiz categories:
+- **Web Technology** (💻) - HTML, CSS, JavaScript & Bootstrap
+- **General Knowledge** (🌍) - World facts, science, and culture
+- **Basic Maths** (🔢) - Arithmetic, algebra, and geometry
+- **History** (📚) - Historical events, dates, and civilizations
+
+Each category contains 8 carefully curated questions.
 
 ### State Variables
 
 ```javascript
+let currentCategory = null;    // Track selected category
 let currentQuestionIndex = 0;  // Current position in quiz
 let selectedAnswer = null;     // Currently selected option
 let userAnswers = [];          // Array of user responses
 let score = 0;                 // Number of correct answers
+let quizQuestions = [];        // Questions for selected category
 ```
 
 ### Core Application Flow
 
-1. **Initialization** - `initQuiz()` triggered on page load
-2. **Question Display** - `showQuestion()` renders current question
-3. **Option Selection** - `selectOption()` tracks user choice
-4. **Navigation** - `handleNext()` moves to next question or submits
-5. **Scoring** - `calculateScore()` compares answers
-6. **Results** - `showResults()` displays modal with breakdown
-7. **Restart** - `restartQuiz()` resets state and returns to first question
+1. **Category Selection** - User selects a quiz category from the homepage
+2. **Category Load** - `selectCategory()` loads questions for chosen category
+3. **Initialization** - `initQuiz()` sets up the quiz
+4. **Question Display** - `showQuestion()` renders current question
+5. **Option Selection** - `selectOption()` tracks user choice
+6. **Navigation** - `handleNext()` moves to next question or submits
+7. **Scoring** - `calculateScore()` compares answers
+8. **Results** - `showResults()` displays modal with breakdown
+9. **Restart/Change** - `restartQuiz()` retakes same category or `showCategorySelection()` returns to category menu
 
 ### Key Functions
 
-- `initQuiz()` - Initialize quiz on page load
+- `selectCategory(categoryKey)` - Load and start quiz for selected category
+- `showCategorySelection()` - Return to category selection screen
+- `initQuiz()` - Initialize quiz with selected category
 - `showQuestion()` - Render current question and options
 - `selectOption(index)` - Handle option selection
 - `handleNext()` - Navigate to next question or submit quiz
 - `calculateScore()` - Calculate final score
 - `showResults()` - Display results modal with detailed breakdown
-- `restartQuiz()` - Reset quiz to initial state
+- `restartQuiz()` - Reset quiz to initial state (same category)
 
 ## Quiz Data Structure
 
-Questions are stored as a constant array in script.js:
+Questions are organized by category in script.js:
 
 ```javascript
-const quizQuestions = [
-  {
-    question: "Question text here",
-    options: ["Option 1", "Option 2", "Option 3", "Option 4"],
-    correctAnswer: 0  // Index of correct option (0-3)
+const quizCategories = {
+  webtech: {
+    name: "Web Technology",
+    icon: "💻",
+    questions: [
+      {
+        question: "Question text here",
+        options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+        correctAnswer: 0  // Index of correct option (0-3)
+      },
+      // ... more questions
+    ]
   },
-  // ... more questions
-]
+  general: { /* General Knowledge questions */ },
+  maths: { /* Basic Maths questions */ },
+  history: { /* History questions */ }
+}
 ```
 
 ## Features
 
+- **Multi-category quiz system** with 4 distinct categories
+- Beautiful category selection screen with icon-based cards
 - Dynamic question rendering
 - Single-select answer mode
 - Visual progress tracking with percentage bar
@@ -106,9 +139,11 @@ const quizQuestions = [
   - Below 50% = "Keep studying!"
 - Detailed results review showing all answers
 - Visual distinction of correct/incorrect answers (green/red)
-- Quiz restart functionality
+- Quiz restart functionality (same category)
+- Change category option after quiz completion
 - Modal-based results presentation
-- Responsive design for mobile and desktop
+- Fully responsive design for mobile and desktop
+- Smooth animations and hover effects on category cards
 
 ## Design Patterns
 
@@ -119,17 +154,48 @@ const quizQuestions = [
 
 ## Adding New Questions
 
-To add questions, edit the `quizQuestions` array in script.js:
+To add questions to an existing category, edit the `quizCategories` object in script.js:
 
 ```javascript
-const quizQuestions = [
-  // ... existing questions
-  {
-    question: "Your new question?",
-    options: ["Answer A", "Answer B", "Answer C", "Answer D"],
-    correctAnswer: 2  // Index 2 = "Answer C"
-  }
-];
+const quizCategories = {
+  webtech: {
+    name: "Web Technology",
+    icon: "💻",
+    questions: [
+      // ... existing questions
+      {
+        question: "Your new question?",
+        options: ["Answer A", "Answer B", "Answer C", "Answer D"],
+        correctAnswer: 2  // Index 2 = "Answer C"
+      }
+    ]
+  },
+  // ... other categories
+}
+```
+
+## Adding New Categories
+
+To add a new category:
+
+1. **Add to `quizCategories` in script.js:**
+```javascript
+newcategory: {
+  name: "Category Name",
+  icon: "🎯",
+  questions: [
+    // Add 8 questions here
+  ]
+}
+```
+
+2. **Add category card in index.html:**
+```html
+<div class="category-card" data-category="newcategory">
+  <div class="category-icon">🎯</div>
+  <h5>Category Name</h5>
+  <p>Brief description</p>
+</div>
 ```
 
 ## Deployment
@@ -159,15 +225,20 @@ Requires modern browsers supporting:
 ## Future Enhancement Ideas
 
 - Local storage for score persistence
-- Timer functionality
-- Question randomization
-- Multiple quiz categories
-- User authentication
+- Timer functionality per question or per quiz
+- Question randomization within categories
+- Difficulty levels (Easy, Medium, Hard)
+- Leaderboard system
+- User authentication and profiles
 - Backend integration for score tracking
 - Question import from JSON files
-- Analytics and progress tracking
+- More quiz categories (Science, Geography, Sports, etc.)
+- Analytics and progress tracking across categories
 - Dark mode support
-- Accessibility improvements (ARIA labels)
+- Sound effects for correct/incorrect answers
+- Share results on social media
+- Accessibility improvements (ARIA labels, keyboard navigation)
+- Multilingual support
 
 ## Development Notes
 
@@ -182,11 +253,61 @@ Requires modern browsers supporting:
 
 1. Clone or download the project
 2. Open index.html in a web browser
-3. Start taking the quiz
+3. Select a quiz category from the homepage
+4. Answer the questions and view your results
+5. Choose to restart the same quiz or try a different category
 
 That's it! No installation or build process required.
+
+## User Flow
+
+```
+Homepage (Category Selection)
+    ↓
+Select Category (Web Tech / General / Maths / History)
+    ↓
+Quiz Interface (8 questions)
+    ↓
+Submit Quiz
+    ↓
+Results Modal
+    ↓
+[Restart Same Quiz] or [Change Category]
+```
+
+## Known Issues & Fixes
+
+### Button Visibility Fix (2025-11-17)
+**Issue**: Action buttons ("Back to Categories" and "Restart Quiz") were barely visible against the purple gradient background due to using outline button styles.
+
+**Solution**: Changed button styles from outline to solid:
+- `btn-outline-secondary` → `btn-light` (Back to Categories)
+- `btn-outline-primary` → `btn-primary` (Restart Quiz)
+- Modal "Change Category" button also updated to `btn-light`
+
+This provides better contrast and visibility against the purple gradient background.
+
+## Changelog
+
+### Version 2.0.0 (2025-11-17) - Multi-Category Update
+- ✨ Added 4 quiz categories (Web Technology, General Knowledge, Basic Maths, History)
+- ✨ Created category selection screen with beautiful card-based UI
+- ✨ Expanded question database to 32 total questions (8 per category)
+- ✨ Added "Back to Categories" and "Change Category" functionality
+- ✨ Implemented category-based quiz state management
+- 🎨 Added category grid layout with hover effects
+- 🎨 Made category cards responsive for mobile devices
+- 📝 Created README.md for user-facing documentation
+- 🐛 Fixed button visibility issue with solid button styles
+
+### Version 1.0.0 (2025-11-17) - Initial Release
+- 🎉 Initial quiz application with single set of questions
+- ✨ Basic quiz functionality with scoring
+- ✨ Results modal with detailed breakdown
+- 🎨 Purple gradient background design
+- 📱 Responsive design for all devices
 
 ---
 
 **Last Updated**: 2025-11-17
-**Version**: 1.0.0
+**Version**: 2.0.0 - Multi-Category Update

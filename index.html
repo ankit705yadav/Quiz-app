@@ -22,8 +22,37 @@
                     <p class="lead">Test your knowledge with this fun quiz!</p>
                 </div>
 
+                <!-- Category Selection Screen -->
+                <div id="categorySelection" class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4">Choose a Quiz Category</h3>
+                        <div class="category-grid">
+                            <div class="category-card" data-category="webtech">
+                                <div class="category-icon">💻</div>
+                                <h5>Web Technology</h5>
+                                <p>HTML, CSS, JavaScript & Bootstrap</p>
+                            </div>
+                            <div class="category-card" data-category="general">
+                                <div class="category-icon">🌍</div>
+                                <h5>General Knowledge</h5>
+                                <p>Test your worldly knowledge</p>
+                            </div>
+                            <div class="category-card" data-category="maths">
+                                <div class="category-icon">🔢</div>
+                                <h5>Basic Maths</h5>
+                                <p>Numbers, calculations & logic</p>
+                            </div>
+                            <div class="category-card" data-category="history">
+                                <div class="category-icon">📚</div>
+                                <h5>History</h5>
+                                <p>Events, dates & civilizations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Quiz Container -->
-                <div id="quizContainer" class="card shadow-lg">
+                <div id="quizContainer" class="card shadow-lg" style="display: none;">
                     <div class="card-body p-4">
 
                         <!-- Progress Bar -->
@@ -55,9 +84,12 @@
                     </div>
                 </div>
 
-                <!-- Restart Button (hidden initially) -->
+                <!-- Action Buttons (hidden initially) -->
                 <div class="text-center mt-4">
-                    <button id="restartBtn" class="btn btn-outline-primary btn-lg" style="display: none;">
+                    <button id="backToCategoriesBtn" class="btn btn-light btn-lg me-2" style="display: none;">
+                        ← Back to Categories
+                    </button>
+                    <button id="restartBtn" class="btn btn-primary btn-lg" style="display: none;">
                         Restart Quiz
                     </button>
                 </div>
@@ -98,6 +130,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-light" id="backToCategoriesFromModal">Change Category</button>
                     <button type="button" class="btn btn-primary" id="restartFromModal">Restart Quiz</button>
                 </div>
             </div>

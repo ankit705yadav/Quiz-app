@@ -1,53 +1,261 @@
 // ==========================================
-// QUIZ QUESTIONS ARRAY - Easy to modify!
+// QUIZ QUESTIONS BY CATEGORY
 // ==========================================
-// To add more questions, just copy the format below
-// Each question has: question text, 4 options, and the correct answer (0-3)
+// Organized quiz questions into different categories
+// Each category has its own set of questions
 
-const quizQuestions = [
-  {
-    question: "What does HTML stand for?",
-    options: [
-      "Hyper Text Markup Language",
-      "High Tech Modern Language",
-      "Home Tool Markup Language",
-      "Hyperlinks and Text Markup Language",
+const quizCategories = {
+  webtech: {
+    name: "Web Technology",
+    icon: "💻",
+    questions: [
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "Hyper Text Markup Language",
+          "High Tech Modern Language",
+          "Home Tool Markup Language",
+          "Hyperlinks and Text Markup Language",
+        ],
+        correctAnswer: 0,
+      },
+      {
+        question: "Which CSS property is used to change the text color?",
+        options: ["text-color", "font-color", "color", "text-style"],
+        correctAnswer: 2,
+      },
+      {
+        question: "What is the correct way to declare a JavaScript variable?",
+        options: ["variable myVar;", "v myVar;", "let myVar;", "var: myVar;"],
+        correctAnswer: 2,
+      },
+      {
+        question: "Which Bootstrap class is used to create a button?",
+        options: [".button", ".btn", ".bt", ".bootstrap-button"],
+        correctAnswer: 1,
+      },
+      {
+        question: "What does CSS stand for?",
+        options: [
+          "Cascading Style Sheets",
+          "Computer Style Sheets",
+          "Creative Style System",
+          "Colorful Style Sheets",
+        ],
+        correctAnswer: 0,
+      },
+      {
+        question: "Which HTML tag is used to create a hyperlink?",
+        options: ["<link>", "<a>", "<href>", "<hyperlink>"],
+        correctAnswer: 1,
+      },
+      {
+        question: "In JavaScript, which method is used to select an element by ID?",
+        options: [
+          "getElement()",
+          "selectById()",
+          "getElementById()",
+          "queryId()",
+        ],
+        correctAnswer: 2,
+      },
+      {
+        question: "Which Bootstrap grid class creates a full-width column?",
+        options: ["col-12", "col-full", "col-100", "col-width"],
+        correctAnswer: 0,
+      },
     ],
-    correctAnswer: 0, // First option (index 0) is correct
   },
-  {
-    question: "Which CSS property is used to change the text color?",
-    options: ["text-color", "font-color", "color", "text-style"],
-    correctAnswer: 2, // Third option (index 2) is correct
+
+  general: {
+    name: "General Knowledge",
+    icon: "🌍",
+    questions: [
+      {
+        question: "What is the capital of France?",
+        options: ["London", "Berlin", "Paris", "Madrid"],
+        correctAnswer: 2,
+      },
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Venus", "Mars", "Jupiter", "Saturn"],
+        correctAnswer: 1,
+      },
+      {
+        question: "How many continents are there in the world?",
+        options: ["5", "6", "7", "8"],
+        correctAnswer: 2,
+      },
+      {
+        question: "What is the largest ocean on Earth?",
+        options: [
+          "Atlantic Ocean",
+          "Indian Ocean",
+          "Arctic Ocean",
+          "Pacific Ocean",
+        ],
+        correctAnswer: 3,
+      },
+      {
+        question: "Who painted the Mona Lisa?",
+        options: [
+          "Vincent van Gogh",
+          "Leonardo da Vinci",
+          "Pablo Picasso",
+          "Michelangelo",
+        ],
+        correctAnswer: 1,
+      },
+      {
+        question: "What is the smallest country in the world?",
+        options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"],
+        correctAnswer: 1,
+      },
+      {
+        question: "Which element has the chemical symbol 'O'?",
+        options: ["Gold", "Oxygen", "Osmium", "Oxide"],
+        correctAnswer: 1,
+      },
+      {
+        question: "How many days are there in a leap year?",
+        options: ["365", "366", "364", "367"],
+        correctAnswer: 1,
+      },
+    ],
   },
-  {
-    question: "What is the correct way to declare a JavaScript variable?",
-    options: ["variable myVar;", "v myVar;", "let myVar;", "var: myVar;"],
-    correctAnswer: 2,
+
+  maths: {
+    name: "Basic Maths",
+    icon: "🔢",
+    questions: [
+      {
+        question: "What is 15 + 27?",
+        options: ["42", "41", "43", "40"],
+        correctAnswer: 0,
+      },
+      {
+        question: "What is 12 × 8?",
+        options: ["84", "96", "104", "88"],
+        correctAnswer: 1,
+      },
+      {
+        question: "What is 144 ÷ 12?",
+        options: ["11", "12", "13", "14"],
+        correctAnswer: 1,
+      },
+      {
+        question: "What is the square root of 64?",
+        options: ["6", "7", "8", "9"],
+        correctAnswer: 2,
+      },
+      {
+        question: "What is 25% of 200?",
+        options: ["25", "50", "75", "100"],
+        correctAnswer: 1,
+      },
+      {
+        question: "What is 7³ (7 cubed)?",
+        options: ["21", "49", "343", "147"],
+        correctAnswer: 2,
+      },
+      {
+        question: "If a triangle has angles of 60°, 60°, what is the third angle?",
+        options: ["30°", "45°", "60°", "90°"],
+        correctAnswer: 2,
+      },
+      {
+        question: "What is the perimeter of a square with side length 5 cm?",
+        options: ["15 cm", "20 cm", "25 cm", "10 cm"],
+        correctAnswer: 1,
+      },
+    ],
   },
-  {
-    question: "Which Bootstrap class is used to create a button?",
-    options: [".button", ".btn", ".bt", ".bootstrap-button"],
-    correctAnswer: 1,
+
+  history: {
+    name: "History",
+    icon: "📚",
+    questions: [
+      {
+        question: "In which year did World War II end?",
+        options: ["1943", "1944", "1945", "1946"],
+        correctAnswer: 2,
+      },
+      {
+        question: "Who was the first President of the United States?",
+        options: [
+          "Thomas Jefferson",
+          "George Washington",
+          "Abraham Lincoln",
+          "John Adams",
+        ],
+        correctAnswer: 1,
+      },
+      {
+        question: "Which ancient civilization built the pyramids?",
+        options: ["Romans", "Greeks", "Egyptians", "Mayans"],
+        correctAnswer: 2,
+      },
+      {
+        question: "In which year did India gain independence?",
+        options: ["1945", "1946", "1947", "1948"],
+        correctAnswer: 2,
+      },
+      {
+        question: "Who discovered America in 1492?",
+        options: [
+          "Vasco da Gama",
+          "Christopher Columbus",
+          "Ferdinand Magellan",
+          "Marco Polo",
+        ],
+        correctAnswer: 1,
+      },
+      {
+        question: "Which empire was ruled by Julius Caesar?",
+        options: [
+          "Greek Empire",
+          "Roman Empire",
+          "Ottoman Empire",
+          "Persian Empire",
+        ],
+        correctAnswer: 1,
+      },
+      {
+        question: "The Great Wall of China was built primarily to protect against which group?",
+        options: ["Mongols", "Japanese", "Europeans", "Indians"],
+        correctAnswer: 0,
+      },
+      {
+        question: "Who was known as the 'Iron Lady'?",
+        options: [
+          "Queen Elizabeth I",
+          "Indira Gandhi",
+          "Margaret Thatcher",
+          "Golda Meir",
+        ],
+        correctAnswer: 2,
+      },
+    ],
   },
-  {
-    question: "jhorna is also called?",
-    options: ["Gadhi", "Gadhi", "Gadhi", "Gadhi"],
-    correctAnswer: 2,
-  },
-];
+};
+
+// Current quiz questions (will be set based on selected category)
+let quizQuestions = [];
 
 // ==========================================
 // QUIZ APPLICATION CODE
 // ==========================================
 
 // Quiz state variables
+let currentCategory = null; // Track selected category
 let currentQuestionIndex = 0; // Track which question we're on
 let selectedAnswer = null; // Track which option user selected
 let userAnswers = []; // Store all user's answers
 let score = 0; // Track correct answers
 
 // Get DOM elements
+const categorySelection = document.getElementById("categorySelection");
+const quizContainer = document.getElementById("quizContainer");
 const questionText = document.getElementById("questionText");
 const optionsContainer = document.getElementById("optionsContainer");
 const nextBtn = document.getElementById("nextBtn");
@@ -57,6 +265,49 @@ const progressBar = document.getElementById("progressBar");
 const progressPercent = document.getElementById("progressPercent");
 const restartBtn = document.getElementById("restartBtn");
 const restartFromModalBtn = document.getElementById("restartFromModal");
+const backToCategoriesBtn = document.getElementById("backToCategoriesBtn");
+const backToCategoriesFromModalBtn = document.getElementById("backToCategoriesFromModal");
+
+// ==========================================
+// CATEGORY SELECTION
+// ==========================================
+function selectCategory(categoryKey) {
+  // Store selected category
+  currentCategory = categoryKey;
+
+  // Load questions for selected category
+  quizQuestions = quizCategories[categoryKey].questions;
+
+  // Hide category selection and show quiz
+  categorySelection.style.display = "none";
+  quizContainer.style.display = "block";
+
+  // Initialize the quiz
+  initQuiz();
+}
+
+function showCategorySelection() {
+  // Reset quiz state
+  currentCategory = null;
+  currentQuestionIndex = 0;
+  selectedAnswer = null;
+  userAnswers = [];
+  score = 0;
+  quizQuestions = [];
+
+  // Hide quiz and buttons, show category selection
+  quizContainer.style.display = "none";
+  restartBtn.style.display = "none";
+  backToCategoriesBtn.style.display = "none";
+  categorySelection.style.display = "block";
+
+  // Close modal if open
+  const modalElement = document.getElementById("resultsModal");
+  const modal = bootstrap.Modal.getInstance(modalElement);
+  if (modal) {
+    modal.hide();
+  }
+}
 
 // ==========================================
 // INITIALIZE QUIZ
@@ -232,8 +483,9 @@ function showResults() {
   );
   resultsModal.show();
 
-  // Show restart button
-  restartBtn.style.display = "block";
+  // Show restart and back to categories buttons
+  restartBtn.style.display = "inline-block";
+  backToCategoriesBtn.style.display = "inline-block";
 
   // Update progress to 100%
   progressBar.style.width = "100%";
@@ -244,14 +496,15 @@ function showResults() {
 // RESTART QUIZ
 // ==========================================
 function restartQuiz() {
-  // Reset all variables
+  // Reset quiz variables (keep the category)
   currentQuestionIndex = 0;
   selectedAnswer = null;
   userAnswers = [];
   score = 0;
 
-  // Hide restart button
+  // Hide buttons
   restartBtn.style.display = "none";
+  backToCategoriesBtn.style.display = "none";
 
   // Close modal if open
   const modalElement = document.getElementById("resultsModal");
@@ -267,11 +520,23 @@ function restartQuiz() {
 // ==========================================
 // EVENT LISTENERS
 // ==========================================
+
+// Quiz navigation
 nextBtn.addEventListener("click", handleNext);
 restartBtn.addEventListener("click", restartQuiz);
 restartFromModalBtn.addEventListener("click", restartQuiz);
 
-// ==========================================
-// START THE QUIZ WHEN PAGE LOADS
-// ==========================================
-window.addEventListener("DOMContentLoaded", initQuiz);
+// Back to categories
+backToCategoriesBtn.addEventListener("click", showCategorySelection);
+backToCategoriesFromModalBtn.addEventListener("click", showCategorySelection);
+
+// Category selection - attach listeners to all category cards
+document.addEventListener("DOMContentLoaded", function () {
+  const categoryCards = document.querySelectorAll(".category-card");
+  categoryCards.forEach((card) => {
+    card.addEventListener("click", function () {
+      const categoryKey = this.getAttribute("data-category");
+      selectCategory(categoryKey);
+    });
+  });
+});
